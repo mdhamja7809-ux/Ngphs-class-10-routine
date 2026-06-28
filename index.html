@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>দশম শ্রেণি — পরীক্ষার রুটিন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6EFE2;
+      --paper-dark: #ECE2CC;
+      --ink: #1F2A3C;
+      --ink-soft: #4A5266;
+      --navy: #1B2A4A;
+      --terracotta: #C1432D;
+      --green: #2E6B4F;
+      --gold: #A8791E;
+      --rule: #C9BB9C;
+      --done: #8C8270;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--paper);
+      background-image:
+        radial-gradient(circle at 100% 0%, rgba(193, 67, 45, 0.05), transparent 40%),
+        repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180, 165, 130, 0.18) 28px);
+      font-family: 'Hind Siliguri', sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    /* ===== Header / stamp ===== */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 22px 14px 26px;
+      border-bottom: 3px double var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .school {
+      font-family: 'Tiro Bangla', serif;
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .addr {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin: 4px 0 0;
+    }
+
+    .exam-title {
+      font-family: 'Tiro Bangla', serif;
+      font-size: 1.05rem;
+      color: var(--terracotta);
+      margin: 12px 0 2px;
+    }
+
+    .class-tag {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--navy);
+      color: var(--paper);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 5px 18px;
+      border-radius: 2px;
+      letter-spacing: 1px;
+    }
+
+    .stamp {
+      position: absolute;
+      top: 8px;
+      right: 0px;
+      width: 88px;
+      height: 88px;
+      border: 3px solid var(--terracotta);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-14deg);
+      opacity: 0.85;
+    }
+
+    .stamp span {
+      font-family: 'Tiro Bangla', serif;
+      color: var(--terracotta);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    /* ===== Status / countdown panel ===== */
+    .status {
+      margin: 22px 0 8px;
+      background: var(--navy);
+      color: var(--paper);
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(27, 42, 74, 0.25);
+    }
+
+    .status .label {
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      opacity: 0.75;
+      text-transform: uppercase;
+    }
+
+    .status .big {
+      font-family: 'Tiro Bangla', serif;
+      font-size: 1.3rem;
+      margin-top: 2px;
+    }
+
+    .status .num {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #E7C873;
+      font-family: 'Tiro Bangla', serif;
+    }
+
+    .progress-track {
+      height: 6px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #E7C873;
+      width: 0%;
+      transition: width 0.8s ease;
+    }
+
+    .progress-row {
+      width: 100%;
+    }
+
+    .progress-text {
+      font-size: 0.78rem;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+
+    /* ===== Filter chips ===== */
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+
+    /* ===== Timeline ===== */
+    .timeline {
+      position: relative;
+      margin-top: 10px;
+      padding-left: 26px;
+      border-left: 2px solid var(--rule);
+    }
+
+    .item {
+      position: relative;
+      margin-bottom: 4px;
+      padding: 14px 16px 14px 18px;
+      background: var(--paper-dark);
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      margin-left: -2px;
+    }
+
+    .item+.item {
+      margin-top: 14px;
+    }
+
+    .item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .item::before {
+      content: '';
+      position: absolute;
+      left: -35px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--ink-soft);
+    }
+
+    .item.done::before {
+      background: var(--done);
+      border-color: var(--done);
+    }
+
+    .item.next::before {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 4px rgba(193, 67, 45, 0.18);
+    }
+
+    .item.done {
+      opacity: 0.55;
+    }
+
+    .item.next {
+      border-color: var(--terracotta);
+      background: #FBF4ED;
+    }
+
+    .card-body {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .cover-wrap {
+      flex: 0 0 auto;
+      width: 56px;
+      height: 78px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+      background: linear-gradient(160deg, #fff, #e8e2d2);
+      flex-shrink: 0;
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-wrap.no-img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-wrap.no-img .cover-img {
+      display: none;
+    }
+
+    .cover-wrap.no-img::after {
+      content: '📘';
+      font-size: 1.4rem;
+    }
+
+    .card-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .date-day {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .day-name {
+      color: var(--ink-soft);
+      font-weight: 400;
+      font-size: 0.85rem;
+    }
+
+    .order-no {
+      font-family: 'Tiro Bangla', serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 3px;
+      padding: 1px 7px;
+    }
+
+    .subject {
+      font-family: 'Tiro Bangla', serif;
+      font-size: 1.12rem;
+      color: var(--green);
+      margin-top: 6px;
+    }
+
+    .meta {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge-next {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .detail {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .item.open .detail {
+      display: block;
+    }
+
+    .chevron {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      transition: transform 0.2s ease;
+    }
+
+    .item.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    footer .sig {
+      color: var(--navy);
+      font-family: 'Tiro Bangla', serif;
+      margin-top: 4px;
+    }
+
+    @media (max-width:480px) {
+      .school {
+        font-size: 1.35rem;
+      }
+
+      .stamp {
+        width: 70px;
+        height: 70px;
+      }
+
+      .status {
+        padding: 14px 16px;
+      }
+
+      .status .num {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="stamp"><span>সংশোধিত<br>রুটিন</span></div>
+      <h1 class="school">নবীনগর সরকারি পাইলট উচ্চ বিদ্যালয়</h1>
+      <p class="addr">নবীনগর, ব্রাহ্মণবাড়িয়া</p>
+      <p class="exam-title">অর্ধ-বার্ষিক ও প্রাক-নির্বাচনী পরীক্ষা — ২০২৬</p>
+      <span class="class-tag">দশম শ্রেণি (১০ম) · দুপুর ২টা – বিকেল ৫টা</span>
+    </header>
+
+    <div class="status" id="statusPanel">
+      <div>
+        <div class="label">পরবর্তী পরীক্ষা</div>
+        <div class="big" id="nextSubject">লোড হচ্ছে…</div>
+      </div>
+      <div style="text-align:right">
+        <div class="num" id="daysLeft">–</div>
+        <div class="label" id="daysLabel">দিন বাকি</div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">০ / ১২ পরীক্ষা সম্পন্ন</div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <button class="chip active" data-f="all">সব পরীক্ষা</button>
+      <button class="chip" data-f="upcoming">আসন্ন</button>
+      <button class="chip" data-f="done">সম্পন্ন</button>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+
+    <footer>
+      এই রুটিনের তারিখ পরিবর্তিত হলে স্কুল নোটিশ বোর্ড দেখুন।
+      <div class="sig">প্রধান শিক্ষক — কাজি মোঃ ওয়াজেদ উল্লাহ</div>
+    </footer>
+  </div>
+
+  <script>
+    const exams = [
+      { date: "2026-07-01", day: "বুধবার", subject: "বাংলা ১ম পত্র", lines: ["বাংলা", "১ম পত্র"], icon: "📕", c1: "#8B2635", c2: "#551822" },
+      { date: "2026-07-02", day: "বৃহস্পতিবার", subject: "বাংলা ২য় পত্র", lines: ["বাংলা", "২য় পত্র"], icon: "✒️", c1: "#9C3148", c2: "#641D30" },
+      { date: "2026-07-05", day: "রবিবার", subject: "ইংরেজি ১ম পত্র", lines: ["English", "1st Paper"], icon: "📘", c1: "#1B3A6B", c2: "#0F2547" },
+      { date: "2026-07-06", day: "সোমবার", subject: "ইংরেজি ২য় পত্র", lines: ["English", "2nd Paper"], icon: "🖋️", c1: "#234A82", c2: "#142F58" },
+      { date: "2026-07-07", day: "মঙ্গলবার", subject: "ধর্ম ও নৈতিক শিক্ষা", lines: ["ধর্ম ও", "নৈতিক শিক্ষা"], icon: "🕊️", c1: "#2E6B4F", c2: "#1B4632" },
+      { date: "2026-07-08", day: "বুধবার", subject: "বাংলাদেশ ও বিশ্বপরিচয়", lines: ["বাংলাদেশ ও", "বিশ্বপরিচয়"], icon: "🌍", c1: "#0F7173", c2: "#0A4A4C" },
+      { date: "2026-07-09", day: "বৃহস্পতিবার", subject: "পদার্থ", lines: ["পদার্থ", "বিজ্ঞান"], icon: "⚡", c1: "#5B3A8E", c2: "#3A2360" },
+      { date: "2026-07-12", day: "রবিবার", subject: "গণিত", lines: ["গণিত"], icon: "📐", c1: "#C1612B", c2: "#8C4419" },
+      { date: "2026-07-13", day: "সোমবার", subject: "তথ্য ও যোগাযোগ প্রযুক্তি", lines: ["তথ্য ও যোগাযোগ", "প্রযুক্তি"], icon: "💻", c1: "#0E7C86", c2: "#08515A" },
+      { date: "2026-07-14", day: "মঙ্গলবার", subject: "জীব বিজ্ঞান", lines: ["জীব", "বিজ্ঞান"], icon: "🧬", c1: "#2F7A3D", c2: "#1C4F26" },
+      { date: "2026-07-15", day: "বুধবার", subject: "রসায়ন", lines: ["রসায়ন"], icon: "⚗️", c1: "#B8860B", c2: "#7A5A07" },
+      { date: "2026-07-16", day: "বৃহস্পতিবার", subject: "উচ্চতর গণিত", lines: ["উচ্চতর", "গণিত"], icon: "➗", c1: "#A8451F", c2: "#702E14" },
+    ];
+    // নোট: "ধর্ম ও নৈতিক শিক্ষা"-এর কভার ইসলাম শিক্ষার আদলে সবুজ রং দেওয়া হয়েছে।
+    // ভিন্ন ধর্ম পড়লে এই এন্ট্রির icon/রং বদলে নিতে পারেন।
+
+    // বাইরের ছবি লোড না হওয়ার সমস্যা এড়াতে প্রতিটি বইয়ের কভার সরাসরি SVG দিয়ে তৈরি করা হচ্ছে (ইন্টারনেট লাগবে না)
+    function makeCover(ex) {
+      const lines = ex.lines;
+      const lineY = lines.length === 1 ? [112] : [102, 122];
+      const textBlock = lines.map((l, i) =>
+        `<text x="60" y="${lineY[i]}" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="'Hind Siliguri',sans-serif">${l}</text>`
+      ).join("");
+      const svg = `
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="168" viewBox="0 0 120 168">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${ex.c1}"/>
+      <stop offset="1" stop-color="${ex.c2}"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="168" rx="7" fill="url(#g)"/>
+  <rect x="3.5" y="3.5" width="113" height="161" rx="5" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1"/>
+  <text x="60" y="20" font-size="7.5" letter-spacing="1.5" fill="rgba(255,255,255,0.65)" text-anchor="middle" font-family="'Hind Siliguri',sans-serif">এনসিটিবি বোর্ড বই</text>
+  <line x1="20" y1="28" x2="100" y2="28" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+  <circle cx="60" cy="58" r="25" fill="rgba(255,255,255,0.14)"/>
+  <text x="60" y="68" font-size="30" text-anchor="middle">${ex.icon}</text>
+  ${textBlock}
+  <line x1="20" y1="138" x2="100" y2="138" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+  <text x="60" y="152" font-size="8.5" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-family="'Hind Siliguri',sans-serif">নবম-দশম শ্রেণি</text>
+</svg>`.trim();
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBangla(n) {
+      return String(n).split('').map(c => /[0-9]/.test(c) ? banglaDigits[c] : c).join('');
+    }
+    function formatDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      const dd = toBangla(d.getDate());
+      const mm = toBangla(d.getMonth() + 1);
+      const yyyy = toBangla(d.getFullYear());
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+
+    const timeline = document.getElementById("timeline");
+    let currentFilter = "all";
+
+    function dayDiff(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return Math.round((d - today) / 86400000);
+    }
+
+    function render() {
+      timeline.innerHTML = "";
+      let doneCount = 0;
+      let nextExam = null;
+
+      exams.forEach((ex, idx) => {
+        const diff = dayDiff(ex.date);
+        const isDone = diff < 0;
+        const isToday = diff === 0;
+        if (isDone) doneCount++;
+        if (!isDone && !nextExam) nextExam = { ...ex, diff };
+
+        if (currentFilter === "upcoming" && isDone) return;
+        if (currentFilter === "done" && !isDone) return;
+
+        const item = document.createElement("div");
+        item.className = "item" + (isDone ? " done" : "") + ((!isDone && nextExam && nextExam.date === ex.date) ? " next" : "");
+
+        let metaText;
+        if (isDone) metaText = "পরীক্ষা সম্পন্ন হয়েছে";
+        else if (isToday) metaText = "আজই পরীক্ষা";
+        else metaText = `${toBangla(diff)} দিন বাকি`;
+
+        item.innerHTML = `
+      <div class="card-body">
+        <div class="cover-wrap">
+          <img class="cover-img" src="${makeCover(ex)}" alt="${ex.subject} বই কভার" loading="lazy">
+        </div>
+        <div class="card-text">
+          <div class="row-top">
+            <span class="order-no">পরীক্ষা ${toBangla(idx + 1)}</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div class="date-day">${formatDate(ex.date)} <span class="day-name">· ${ex.day}</span></div>
+          <div class="subject">${ex.subject}</div>
+          <div class="meta"><span>⏰ দুপুর ২টা – বিকেল ৫টা</span><span>${metaText}</span></div>
+          ${(!isDone && nextExam && nextExam.date === ex.date) ? '<span class="badge-next">পরবর্তী পরীক্ষা</span>' : ''}
+          <div class="detail">
+            বিষয়: ${ex.subject}<br>
+            সময়সূচি: দুপুর ২:০০ টা হতে বিকেল ৫:০০ টা পর্যন্ত (৩ ঘণ্টা)<br>
+            প্রবেশপত্র ও কলম, পেন্সিল, রাবার সাথে আনতে হবে।
+          </div>
+        </div>
+      </div>
+    `;
+        item.addEventListener("click", () => item.classList.toggle("open"));
+        timeline.appendChild(item);
+      });
+
+      // status panel
+      const totalBn = toBangla(exams.length);
+      const doneBn = toBangla(doneCount);
+      document.getElementById("progressText").textContent = `${doneBn} / ${totalBn} পরীক্ষা সম্পন্ন`;
+      document.getElementById("progressFill").style.width = (doneCount / exams.length * 100) + "%";
+
+      if (nextExam) {
+        document.getElementById("nextSubject").textContent = nextExam.subject;
+        document.getElementById("daysLeft").textContent = nextExam.diff === 0 ? "আজ" : toBangla(nextExam.diff);
+        document.getElementById("daysLabel").textContent = nextExam.diff === 0 ? "" : "দিন বাকি";
+      } else {
+        document.getElementById("nextSubject").textContent = "সকল পরীক্ষা সম্পন্ন হয়েছে";
+        document.getElementById("daysLeft").textContent = "✓";
+        document.getElementById("daysLabel").textContent = "";
+      }
+    }
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.f;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+
+</html>
